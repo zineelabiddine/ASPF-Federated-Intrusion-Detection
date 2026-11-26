@@ -1,0 +1,19 @@
+method,attack_type,num_clients,malicious_ratio,num_malicious_clients,use_detection,use_dp,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+UNSW FedAvg + Attack,label_flipping,10,0.1,1,False,False,0.8968333333333334,0.9035675338837824,,
+UNSW FedAvg + Attack + Detection,label_flipping,10,0.1,1,True,False,0.9006666666666666,0.907625542467452,1.0,0.0
+UNSW FedAvg + Attack + Detection + DP,label_flipping,10,0.1,1,True,True,0.8985,0.9054200962882436,1.0,0.0
+UNSW FedAvg + Attack,label_flipping,10,0.2,2,False,False,0.8916666666666667,0.9008541793776692,,
+UNSW FedAvg + Attack + Detection,label_flipping,10,0.2,2,True,False,0.9035,0.9110189027201476,1.0,0.0
+UNSW FedAvg + Attack + Detection + DP,label_flipping,10,0.2,2,True,True,0.902,0.9098712446351932,1.0,0.0
+UNSW FedAvg + Attack,label_flipping,10,0.4,4,False,False,0.8643333333333333,0.8751533742331289,,
+UNSW FedAvg + Attack + Detection,label_flipping,10,0.4,4,True,False,0.901,0.9077926109903756,1.0,0.0
+UNSW FedAvg + Attack + Detection + DP,label_flipping,10,0.4,4,True,True,0.8948333333333334,0.9030573052696268,0.95,0.05
+UNSW FedAvg + Gaussian Attack,gaussian_noise,10,0.1,1,False,False,0.8613333333333333,0.8771774431650428,,
+UNSW FedAvg + Gaussian Attack + Detection,gaussian_noise,10,0.1,1,True,False,0.9013333333333332,0.9094247246022032,1.0,0.0
+UNSW FedAvg + Gaussian Attack + Detection + DP,gaussian_noise,10,0.1,1,True,True,0.9025,0.9096525096525097,1.0,0.0
+UNSW FedAvg + Gaussian Attack,gaussian_noise,10,0.2,2,False,False,0.8563333333333333,0.8715350223546945,,
+UNSW FedAvg + Gaussian Attack + Detection,gaussian_noise,10,0.2,2,True,False,0.9006666666666666,0.907911001236094,1.0,0.0
+UNSW FedAvg + Gaussian Attack + Detection + DP,gaussian_noise,10,0.2,2,True,True,0.8961666666666667,0.9050449626581314,1.0,0.0
+UNSW FedAvg + Gaussian Attack,gaussian_noise,10,0.4,4,False,False,0.7656666666666667,0.7489285714285714,,
+UNSW FedAvg + Gaussian Attack + Detection,gaussian_noise,10,0.4,4,True,False,0.8968333333333334,0.9036875680721954,1.0,0.0
+UNSW FedAvg + Gaussian Attack + Detection + DP,gaussian_noise,10,0.4,4,True,True,0.9016666666666666,0.9086404459585012,1.0,0.0

@@ -1,0 +1,13 @@
+method,num_clients,malicious_ratio,num_malicious_clients,attack_type,aggregation_method,accuracy,f1_score,malicious_selection_rate
+UNSW label_flip + krum,10,0.1,1,label_flip,krum,0.898,0.9061349693251534,0.0
+UNSW label_flip + multi_krum,10,0.1,1,label_flip,multi_krum,0.907,0.9123743718592965,0.0
+UNSW label_flip + krum,10,0.2,2,label_flip,krum,0.8973333333333333,0.9052016004924592,0.0
+UNSW label_flip + multi_krum,10,0.2,2,label_flip,multi_krum,0.9038333333333334,0.9120024401403081,0.0
+UNSW label_flip + krum,10,0.4,4,label_flip,krum,0.8281666666666667,0.840278853601859,0.0
+UNSW label_flip + multi_krum,10,0.4,4,label_flip,multi_krum,0.8223333333333334,0.8439695550351288,0.0
+UNSW gaussian_noise + krum,10,0.1,1,gaussian_noise,krum,0.8945,0.9012634534394011,0.0
+UNSW gaussian_noise + multi_krum,10,0.1,1,gaussian_noise,multi_krum,0.9028333333333334,0.9085203201004237,0.0
+UNSW gaussian_noise + krum,10,0.2,2,gaussian_noise,krum,0.893,0.897444089456869,0.0
+UNSW gaussian_noise + multi_krum,10,0.2,2,gaussian_noise,multi_krum,0.9005,0.9064409967089798,0.0
+UNSW gaussian_noise + krum,10,0.4,4,gaussian_noise,krum,0.7761666666666667,0.7820866461139055,0.0
+UNSW gaussian_noise + multi_krum,10,0.4,4,gaussian_noise,multi_krum,0.7871666666666667,0.8296651994130986,0.0

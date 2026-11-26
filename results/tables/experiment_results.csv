@@ -1,0 +1,6 @@
+method,attack,defense,differential_privacy,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+Centralized ML,No,No,No,0.9386,0.951,,
+FedAvg Clean,No,No,No,0.9649,0.9722,,
+FedAvg + Poisoning Attack,Label Flipping,No,No,0.9211,0.9362,,
+FedAvg + Attack + Detection,Label Flipping,Lowest Cosine Similarity,No,0.9649,0.9722,1.0,0.0
+FedAvg + Attack + Detection + DP,Label Flipping,Lowest Cosine Similarity,Yes,0.9561,0.965,1.0,0.0

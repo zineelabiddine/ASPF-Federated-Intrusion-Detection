@@ -1,0 +1,6 @@
+method,attack,defense,differential_privacy,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+Centralized MLP,No,No,No,0.952,0.9563,,
+Clean FedAvg,No,No,No,0.9037,0.9116,,
+FedAvg + Label Flip Attack,Label Flipping,No,No,0.8983,0.9053,,
+Attack + Detection,Label Flipping,Lowest Cosine Similarity,No,0.9047,0.912,1.0,0.0
+Attack + Detection + DP,Label Flipping,Lowest Cosine Similarity,Yes,0.9003,0.9087,1.0,0.0

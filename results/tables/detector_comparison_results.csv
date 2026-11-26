@@ -1,0 +1,25 @@
+attack_type,malicious_ratio,num_malicious_clients,detector,use_dp,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+gaussian_noise,0.1,1,Isolation Forest,False,0.9026666666666666,0.9099876695437732,1.0,0.0
+gaussian_noise,0.1,1,Lowest Cosine Similarity,False,0.9013333333333332,0.9094247246022032,1.0,0.0
+gaussian_noise,0.1,1,Isolation Forest,True,0.9065,0.9123848196158052,1.0,0.0
+gaussian_noise,0.1,1,Lowest Cosine Similarity,True,0.9025,0.9096525096525097,1.0,0.0
+gaussian_noise,0.2,2,Isolation Forest,False,0.9023333333333332,0.908637355784222,1.0,0.0
+gaussian_noise,0.2,2,Lowest Cosine Similarity,False,0.9006666666666666,0.907911001236094,1.0,0.0
+gaussian_noise,0.2,2,Isolation Forest,True,0.8971666666666667,0.9047692545145856,1.0,0.0
+gaussian_noise,0.2,2,Lowest Cosine Similarity,True,0.8961666666666667,0.9050449626581314,1.0,0.0
+gaussian_noise,0.4,4,Isolation Forest,False,0.898,0.9062212687710696,0.95,0.05
+gaussian_noise,0.4,4,Lowest Cosine Similarity,False,0.8968333333333334,0.9036875680721954,1.0,0.0
+gaussian_noise,0.4,4,Isolation Forest,True,0.8975,0.9049018091850936,0.95,0.05
+gaussian_noise,0.4,4,Lowest Cosine Similarity,True,0.9016666666666666,0.9086404459585012,1.0,0.0
+label_flipping,0.1,1,Isolation Forest,False,0.9013333333333332,0.9072681704260652,1.0,0.0
+label_flipping,0.1,1,Lowest Cosine Similarity,False,0.9006666666666666,0.907625542467452,1.0,0.0
+label_flipping,0.1,1,Isolation Forest,True,0.9023333333333332,0.9089496581727782,0.9,0.1
+label_flipping,0.1,1,Lowest Cosine Similarity,True,0.8985,0.9054200962882436,1.0,0.0
+label_flipping,0.2,2,Isolation Forest,False,0.9006666666666666,0.9070782662924852,0.95,0.05
+label_flipping,0.2,2,Lowest Cosine Similarity,False,0.9035,0.9110189027201476,1.0,0.0
+label_flipping,0.2,2,Isolation Forest,True,0.9051666666666668,0.9126630851880276,1.0,0.0
+label_flipping,0.2,2,Lowest Cosine Similarity,True,0.902,0.9098712446351932,1.0,0.0
+label_flipping,0.4,4,Isolation Forest,False,0.8668333333333333,0.8724660814046289,0.575,0.425
+label_flipping,0.4,4,Lowest Cosine Similarity,False,0.901,0.9077926109903756,1.0,0.0
+label_flipping,0.4,4,Isolation Forest,True,0.8851666666666667,0.8960313867511694,0.55,0.45
+label_flipping,0.4,4,Lowest Cosine Similarity,True,0.8948333333333334,0.9030573052696268,0.95,0.05

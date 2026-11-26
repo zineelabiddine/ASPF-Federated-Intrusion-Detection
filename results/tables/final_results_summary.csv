@@ -1,0 +1,11 @@
+scenario,attack_type,method_category,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+Clean FedAvg,none,Ablation,0.9,0.9065129323776876,,
+FedAvg + Attack,gaussian_noise,Ablation,0.798,0.8336992316136114,,
+Attack + ASPF,gaussian_noise,Ablation,0.899,0.90739608801956,1.0,0.0
+Attack + ASPF + Privacy,gaussian_noise,Ablation,0.9005,0.9072837397111352,1.0,0.0
+FedAvg + Model Replacement,model_replacement,Model Replacement,0.2235,0.3649993185225569,,
+Model Replacement + ASPF,model_replacement,Model Replacement,0.8921666666666667,0.900568618410942,1.0,0.0
+Model Replacement + ASPF + Privacy,model_replacement,Model Replacement,0.8975,0.9048723897911832,1.0,0.0
+Model Replacement + Median,model_replacement,Model Replacement,0.8966666666666666,0.905401281660055,,
+Model Replacement + Trimmed Mean,model_replacement,Model Replacement,0.3438333333333333,0.5114778508499814,,
+Best baseline under 40% Gaussian attack,gaussian_noise,Isolation Forest,0.898,0.9062212687710696,0.95,0.05

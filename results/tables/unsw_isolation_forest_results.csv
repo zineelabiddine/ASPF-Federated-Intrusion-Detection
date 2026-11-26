@@ -1,0 +1,13 @@
+method,num_clients,malicious_ratio,num_malicious_clients,attack_type,detector,use_dp,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+UNSW label_flip + Isolation Forest,10,0.1,1,label_flip,Isolation Forest,False,0.9013333333333333,0.9072681704260651,1.0,0.0
+UNSW label_flip + Isolation Forest + DP,10,0.1,1,label_flip,Isolation Forest,True,0.9023333333333333,0.9089496581727782,0.9,0.1
+UNSW label_flip + Isolation Forest,10,0.2,2,label_flip,Isolation Forest,False,0.9006666666666666,0.9070782662924852,0.95,0.05
+UNSW label_flip + Isolation Forest + DP,10,0.2,2,label_flip,Isolation Forest,True,0.9051666666666667,0.9126630851880276,1.0,0.0
+UNSW label_flip + Isolation Forest,10,0.4,4,label_flip,Isolation Forest,False,0.8668333333333333,0.8724660814046289,0.575,0.425
+UNSW label_flip + Isolation Forest + DP,10,0.4,4,label_flip,Isolation Forest,True,0.8851666666666667,0.8960313867511694,0.55,0.45
+UNSW gaussian_noise + Isolation Forest,10,0.1,1,gaussian_noise,Isolation Forest,False,0.9026666666666666,0.9099876695437731,1.0,0.0
+UNSW gaussian_noise + Isolation Forest + DP,10,0.1,1,gaussian_noise,Isolation Forest,True,0.9065,0.9123848196158051,1.0,0.0
+UNSW gaussian_noise + Isolation Forest,10,0.2,2,gaussian_noise,Isolation Forest,False,0.9023333333333333,0.908637355784222,1.0,0.0
+UNSW gaussian_noise + Isolation Forest + DP,10,0.2,2,gaussian_noise,Isolation Forest,True,0.8971666666666667,0.9047692545145856,1.0,0.0
+UNSW gaussian_noise + Isolation Forest,10,0.4,4,gaussian_noise,Isolation Forest,False,0.898,0.9062212687710696,0.95,0.05
+UNSW gaussian_noise + Isolation Forest + DP,10,0.4,4,gaussian_noise,Isolation Forest,True,0.8975,0.9049018091850936,0.95,0.05

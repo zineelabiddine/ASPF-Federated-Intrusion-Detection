@@ -1,0 +1,61 @@
+method,detector,attack_type,num_clients,malicious_ratio,num_malicious_clients,use_dp,alpha,trim_ratio,accuracy,f1_score,attacker_detection_rate,false_positive_rate,malicious_selection_rate,average_threshold
+UNSW gaussian_noise + ASPF,ASPF,gaussian_noise,10,0.1,1,False,1.0,,0.9008333333333334,0.907364160049821,1.0,0.0,,0.2152296110987663
+UNSW gaussian_noise + Isolation Forest,Isolation Forest,gaussian_noise,10,0.1,1,False,,,0.9026666666666666,0.9099876695437732,1.0,0.0,,
+UNSW gaussian_noise + krum,Krum,gaussian_noise,10,0.1,1,False,,,0.8945,0.9012634534394012,,,0.0,
+UNSW FedAvg + Gaussian Attack + Detection,Lowest Cosine Similarity,gaussian_noise,10,0.1,1,False,,,0.9013333333333332,0.9094247246022032,1.0,0.0,,
+UNSW gaussian_noise + median,Median,gaussian_noise,10,0.1,1,False,,,0.9011666666666668,0.907876339909896,,,,
+UNSW gaussian_noise + multi_krum,Multi-Krum,gaussian_noise,10,0.1,1,False,,,0.9028333333333334,0.9085203201004236,,,0.0,
+UNSW gaussian_noise + trimmed_mean,Trimmed Mean,gaussian_noise,10,0.1,1,False,,0.2,0.902,0.9105022831050228,,,,
+UNSW gaussian_noise + ASPF + DP,ASPF,gaussian_noise,10,0.1,1,True,1.0,,0.901,0.9068381430363864,1.0,0.0,,0.215778873860836
+UNSW gaussian_noise + Isolation Forest + DP,Isolation Forest,gaussian_noise,10,0.1,1,True,,,0.9065,0.9123848196158052,1.0,0.0,,
+UNSW FedAvg + Gaussian Attack + Detection + DP,Lowest Cosine Similarity,gaussian_noise,10,0.1,1,True,,,0.9025,0.9096525096525097,1.0,0.0,,
+UNSW gaussian_noise + ASPF,ASPF,gaussian_noise,10,0.2,2,False,1.0,,0.8973333333333333,0.9045257284562926,1.0,0.0,,0.3360808573663235
+UNSW gaussian_noise + Isolation Forest,Isolation Forest,gaussian_noise,10,0.2,2,False,,,0.9023333333333332,0.908637355784222,1.0,0.0,,
+UNSW gaussian_noise + krum,Krum,gaussian_noise,10,0.2,2,False,,,0.893,0.897444089456869,,,0.0,
+UNSW FedAvg + Gaussian Attack + Detection,Lowest Cosine Similarity,gaussian_noise,10,0.2,2,False,,,0.9006666666666666,0.907911001236094,1.0,0.0,,
+UNSW gaussian_noise + median,Median,gaussian_noise,10,0.2,2,False,,,0.9006666666666666,0.9070782662924852,,,,
+UNSW gaussian_noise + multi_krum,Multi-Krum,gaussian_noise,10,0.2,2,False,,,0.9005,0.9064409967089798,,,0.0,
+UNSW gaussian_noise + trimmed_mean,Trimmed Mean,gaussian_noise,10,0.2,2,False,,0.2,0.8956666666666667,0.9031259671928196,,,,
+UNSW gaussian_noise + ASPF + DP,ASPF,gaussian_noise,10,0.2,2,True,1.0,,0.8966666666666666,0.9030037546933668,1.0,0.0,,0.3351129047572613
+UNSW gaussian_noise + Isolation Forest + DP,Isolation Forest,gaussian_noise,10,0.2,2,True,,,0.8971666666666667,0.9047692545145856,1.0,0.0,,
+UNSW FedAvg + Gaussian Attack + Detection + DP,Lowest Cosine Similarity,gaussian_noise,10,0.2,2,True,,,0.8961666666666667,0.9050449626581314,1.0,0.0,,
+UNSW gaussian_noise + ASPF,ASPF,gaussian_noise,10,0.4,4,False,1.0,,0.9003333333333333,0.9087301587301588,1.0,0.0,,0.4883460342884064
+UNSW gaussian_noise + Isolation Forest,Isolation Forest,gaussian_noise,10,0.4,4,False,,,0.898,0.9062212687710696,0.95,0.05,,
+UNSW gaussian_noise + krum,Krum,gaussian_noise,10,0.4,4,False,,,0.7761666666666667,0.7820866461139055,,,0.0,
+UNSW FedAvg + Gaussian Attack + Detection,Lowest Cosine Similarity,gaussian_noise,10,0.4,4,False,,,0.8968333333333334,0.9036875680721954,1.0,0.0,,
+UNSW gaussian_noise + median,Median,gaussian_noise,10,0.4,4,False,,,0.8961666666666667,0.9033359193173004,,,,
+UNSW gaussian_noise + multi_krum,Multi-Krum,gaussian_noise,10,0.4,4,False,,,0.7871666666666667,0.8296651994130986,,,0.0,
+UNSW gaussian_noise + trimmed_mean,Trimmed Mean,gaussian_noise,10,0.4,4,False,,0.2,0.8768333333333334,0.8872960195211225,,,,
+UNSW gaussian_noise + ASPF + DP,ASPF,gaussian_noise,10,0.4,4,True,1.0,,0.8975,0.903529411764706,1.0,0.0,,0.4839219652116299
+UNSW gaussian_noise + Isolation Forest + DP,Isolation Forest,gaussian_noise,10,0.4,4,True,,,0.8975,0.9049018091850936,0.95,0.05,,
+UNSW FedAvg + Gaussian Attack + Detection + DP,Lowest Cosine Similarity,gaussian_noise,10,0.4,4,True,,,0.9016666666666666,0.9086404459585012,1.0,0.0,,
+UNSW label_flip + ASPF,ASPF,label_flip,10,0.1,1,False,1.0,,0.9008333333333334,0.9083346171622246,1.0,0.0,,0.0068671707529574
+UNSW label_flip + Isolation Forest,Isolation Forest,label_flip,10,0.1,1,False,,,0.9013333333333332,0.9072681704260652,1.0,0.0,,
+UNSW label_flip + krum,Krum,label_flip,10,0.1,1,False,,,0.898,0.9061349693251534,,,0.0,
+UNSW FedAvg + Attack + Detection,Lowest Cosine Similarity,label_flip,10,0.1,1,False,,,0.9006666666666666,0.907625542467452,1.0,0.0,,
+UNSW label_flip + median,Median,label_flip,10,0.1,1,False,,,0.8961666666666667,0.9043745203376824,,,,
+UNSW label_flip + multi_krum,Multi-Krum,label_flip,10,0.1,1,False,,,0.907,0.9123743718592964,,,0.0,
+UNSW label_flip + trimmed_mean,Trimmed Mean,label_flip,10,0.1,1,False,,0.2,0.8991666666666667,0.9050682567079869,,,,
+UNSW label_flip + ASPF + DP,ASPF,label_flip,10,0.1,1,True,1.0,,0.9003333333333333,0.9071716858118596,1.0,0.0,,0.0109699852298945
+UNSW label_flip + Isolation Forest + DP,Isolation Forest,label_flip,10,0.1,1,True,,,0.9023333333333332,0.9089496581727782,0.9,0.1,,
+UNSW FedAvg + Attack + Detection + DP,Lowest Cosine Similarity,label_flip,10,0.1,1,True,,,0.8985,0.9054200962882436,1.0,0.0,,
+UNSW label_flip + ASPF,ASPF,label_flip,10,0.2,2,False,1.0,,0.8996666666666666,0.9064636420136732,1.0,0.0,,0.0078874496743083
+UNSW label_flip + Isolation Forest,Isolation Forest,label_flip,10,0.2,2,False,,,0.9006666666666666,0.9070782662924852,0.95,0.05,,
+UNSW label_flip + krum,Krum,label_flip,10,0.2,2,False,,,0.8973333333333333,0.9052016004924592,,,0.0,
+UNSW FedAvg + Attack + Detection,Lowest Cosine Similarity,label_flip,10,0.2,2,False,,,0.9035,0.9110189027201476,1.0,0.0,,
+UNSW label_flip + median,Median,label_flip,10,0.2,2,False,,,0.8986666666666666,0.905824039653036,,,,
+UNSW label_flip + multi_krum,Multi-Krum,label_flip,10,0.2,2,False,,,0.9038333333333334,0.912002440140308,,,0.0,
+UNSW label_flip + trimmed_mean,Trimmed Mean,label_flip,10,0.2,2,False,,0.2,0.8973333333333333,0.9042883778744562,,,,
+UNSW label_flip + ASPF + DP,ASPF,label_flip,10,0.2,2,True,1.0,,0.9001666666666667,0.9079452896880282,1.0,0.0,,0.012976913806051
+UNSW label_flip + Isolation Forest + DP,Isolation Forest,label_flip,10,0.2,2,True,,,0.9051666666666668,0.9126630851880276,1.0,0.0,,
+UNSW FedAvg + Attack + Detection + DP,Lowest Cosine Similarity,label_flip,10,0.2,2,True,,,0.902,0.9098712446351932,1.0,0.0,,
+UNSW label_flip + ASPF,ASPF,label_flip,10,0.4,4,False,1.0,,0.8961666666666667,0.9032157837501942,1.0,0.0,,0.0068349776556715
+UNSW label_flip + Isolation Forest,Isolation Forest,label_flip,10,0.4,4,False,,,0.8668333333333333,0.8724660814046289,0.575,0.425,,
+UNSW label_flip + krum,Krum,label_flip,10,0.4,4,False,,,0.8281666666666667,0.840278853601859,,,0.0,
+UNSW FedAvg + Attack + Detection,Lowest Cosine Similarity,label_flip,10,0.4,4,False,,,0.901,0.9077926109903756,1.0,0.0,,
+UNSW label_flip + median,Median,label_flip,10,0.4,4,False,,,0.8945,0.9023298873630612,,,,
+UNSW label_flip + multi_krum,Multi-Krum,label_flip,10,0.4,4,False,,,0.8223333333333334,0.8439695550351288,,,0.0,
+UNSW label_flip + trimmed_mean,Trimmed Mean,label_flip,10,0.4,4,False,,0.2,0.849,0.8613831089351285,,,,
+UNSW label_flip + ASPF + DP,ASPF,label_flip,10,0.4,4,True,1.0,,0.9045,0.9124789980143576,1.0,0.0,,0.0116748621221631
+UNSW label_flip + Isolation Forest + DP,Isolation Forest,label_flip,10,0.4,4,True,,,0.8851666666666667,0.8960313867511694,0.55,0.45,,
+UNSW FedAvg + Attack + Detection + DP,Lowest Cosine Similarity,label_flip,10,0.4,4,True,,,0.8948333333333334,0.9030573052696268,0.95,0.05,,

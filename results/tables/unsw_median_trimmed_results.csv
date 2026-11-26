@@ -1,0 +1,13 @@
+method,num_clients,malicious_ratio,num_malicious_clients,attack_type,aggregation_method,trim_ratio,accuracy,f1_score
+UNSW label_flip + median,10,0.1,1,label_flip,median,,0.8961666666666667,0.9043745203376823
+UNSW label_flip + trimmed_mean,10,0.1,1,label_flip,trimmed_mean,0.2,0.8991666666666667,0.9050682567079869
+UNSW label_flip + median,10,0.2,2,label_flip,median,,0.8986666666666666,0.9058240396530359
+UNSW label_flip + trimmed_mean,10,0.2,2,label_flip,trimmed_mean,0.2,0.8973333333333333,0.9042883778744562
+UNSW label_flip + median,10,0.4,4,label_flip,median,,0.8945,0.9023298873630613
+UNSW label_flip + trimmed_mean,10,0.4,4,label_flip,trimmed_mean,0.2,0.849,0.8613831089351285
+UNSW gaussian_noise + median,10,0.1,1,gaussian_noise,median,,0.9011666666666667,0.9078763399098959
+UNSW gaussian_noise + trimmed_mean,10,0.1,1,gaussian_noise,trimmed_mean,0.2,0.902,0.9105022831050228
+UNSW gaussian_noise + median,10,0.2,2,gaussian_noise,median,,0.9006666666666666,0.9070782662924852
+UNSW gaussian_noise + trimmed_mean,10,0.2,2,gaussian_noise,trimmed_mean,0.2,0.8956666666666667,0.9031259671928196
+UNSW gaussian_noise + median,10,0.4,4,gaussian_noise,median,,0.8961666666666667,0.9033359193173003
+UNSW gaussian_noise + trimmed_mean,10,0.4,4,gaussian_noise,trimmed_mean,0.2,0.8768333333333334,0.8872960195211225

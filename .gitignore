@@ -1,0 +1,51 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Raw datasets
+data/
+
+# Research documents
+*.docx
+*.pdf
+~$*
+
+# Personal notes
+New Text Document*.txt
+the main focus is on Federated Lear.txt
+
+# Trained models and checkpoints
+*.h5
+*.keras
+*.ckpt
+*.pkl
+*.joblib
+checkpoints/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

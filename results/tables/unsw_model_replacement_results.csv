@@ -1,0 +1,6 @@
+method,attack_type,num_clients,malicious_ratio,num_malicious_clients,scale_factor,use_aspf,use_privacy,use_median,use_trimmed_mean,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+FedAvg + Model Replacement,model_replacement,10,0.4,4,5.0,False,False,False,False,0.2235,0.3649993185225569,,
+Model Replacement + ASPF,model_replacement,10,0.4,4,5.0,True,False,False,False,0.8921666666666667,0.900568618410942,1.0,0.0
+Model Replacement + ASPF + Privacy,model_replacement,10,0.4,4,5.0,True,True,False,False,0.8975,0.9048723897911833,1.0,0.0
+Model Replacement + Median,model_replacement,10,0.4,4,5.0,False,False,True,False,0.8966666666666666,0.905401281660055,,
+Model Replacement + Trimmed Mean,model_replacement,10,0.4,4,5.0,False,False,False,True,0.3438333333333333,0.5114778508499814,,

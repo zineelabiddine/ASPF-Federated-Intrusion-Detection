@@ -1,0 +1,6 @@
+experiment,attack_type,num_clients,malicious_ratio,num_malicious_clients,use_attack,use_aspf,use_privacy,clip_norm,dp_noise_std,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+Clean FedAvg,none,10,0.0,0,False,False,False,,,0.9,0.9065129323776877,,
+FedAvg + Attack,gaussian_noise,10,0.4,4,True,False,False,,,0.798,0.8336992316136114,,
+Attack + Privacy Only,gaussian_noise,10,0.4,4,True,False,True,1.0,0.01,0.7913333333333333,0.8120684479135395,,
+Attack + ASPF,gaussian_noise,10,0.4,4,True,True,False,,,0.899,0.90739608801956,1.0,0.0
+Attack + ASPF + Privacy,gaussian_noise,10,0.4,4,True,True,True,1.0,0.01,0.9005,0.9072837397111353,1.0,0.0

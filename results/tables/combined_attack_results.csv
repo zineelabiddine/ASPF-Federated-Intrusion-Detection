@@ -1,0 +1,19 @@
+method,attack_type,num_clients,malicious_ratio,num_malicious_clients,use_detection,use_dp,accuracy,f1_score,attacker_detection_rate,false_positive_rate
+FedAvg + Attack,label_flipping,10,0.1,1,False,False,0.9473684210526316,0.958904109589041,,
+FedAvg + Attack + Detection,label_flipping,10,0.1,1,True,False,0.956140350877193,0.9659863945578232,1.0,0.0
+FedAvg + Attack + Detection + DP,label_flipping,10,0.1,1,True,True,0.9473684210526316,0.9583333333333334,1.0,0.0
+FedAvg + Attack,label_flipping,10,0.2,2,False,False,0.9473684210526316,0.9577464788732394,,
+FedAvg + Attack + Detection,label_flipping,10,0.2,2,True,False,0.9385964912280702,0.9523809523809524,1.0,0.0
+FedAvg + Attack + Detection + DP,label_flipping,10,0.2,2,True,True,0.956140350877193,0.9655172413793104,1.0,0.0
+FedAvg + Attack,label_flipping,10,0.4,4,False,False,0.8771929824561403,0.9027777777777778,,
+FedAvg + Attack + Detection,label_flipping,10,0.4,4,True,False,0.9385964912280702,0.950354609929078,0.925,0.075
+FedAvg + Attack + Detection + DP,label_flipping,10,0.4,4,True,True,0.9649122807017544,0.971830985915493,0.9,0.1
+FedAvg + Gaussian Attack,gaussian_noise,10,0.1,1,False,False,0.9473684210526316,0.9594594594594594,,
+FedAvg + Gaussian Attack + Detection,gaussian_noise,10,0.1,1,True,False,0.9385964912280702,0.951048951048951,1.0,0.0
+FedAvg + Gaussian Attack + Detection + DP,gaussian_noise,10,0.1,1,True,True,0.9649122807017544,0.9726027397260274,1.0,0.0
+FedAvg + Gaussian Attack,gaussian_noise,10,0.2,2,False,False,0.8859649122807017,0.9022556390977444,,
+FedAvg + Gaussian Attack + Detection,gaussian_noise,10,0.2,2,True,False,0.9473684210526316,0.958904109589041,1.0,0.0
+FedAvg + Gaussian Attack + Detection + DP,gaussian_noise,10,0.2,2,True,True,0.9649122807017544,0.9726027397260274,1.0,0.0
+FedAvg + Gaussian Attack,gaussian_noise,10,0.4,4,False,False,0.8771929824561403,0.8970588235294118,,
+FedAvg + Gaussian Attack + Detection,gaussian_noise,10,0.4,4,True,False,0.9298245614035088,0.9452054794520548,1.0,0.0
+FedAvg + Gaussian Attack + Detection + DP,gaussian_noise,10,0.4,4,True,True,0.9473684210526316,0.958904109589041,1.0,0.0
