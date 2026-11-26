@@ -9,8 +9,6 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
-
-# Jupyter Notebook
 .ipynb_checkpoints/
 
 # Environment variables and secrets
@@ -20,31 +18,14 @@ __pycache__/
 *.key
 *.pem
 
-# Raw datasets
-data/
-
-# Research documents
-*.docx
-*.pdf
+# Temporary Microsoft Word files
 ~$*
-
-# Personal notes
-New Text Document*.txt
-the main focus is on Federated Lear.txt
-
-# Trained models and checkpoints
-*.h5
-*.keras
-*.ckpt
-*.pkl
-*.joblib
-checkpoints/
 
 # IDE configuration
 .vscode/
 .idea/
 
-# Temporary files
+# Temporary and system files
 *.tmp
 *.log
 Thumbs.db

@@ -1,0 +1,51 @@
+the main focus is on Federated Learning security, especially how to make FL more robust against poisoning attacks.
+
+Intrusion detection is the application area where I test the method. So the project is not mainly about designing a new IDS model, but about protecting the federated learning process used for intrusion detection.
+
+In simple terms:
+
+Federated Learning is the main research focus.
+Poisoning attack detection and defense is the main contribution.
+Intrusion detection is the use case and evaluation domain.
+
+So the goal is to build a secure and privacy-aware FL framework that can train an intrusion detection model without sharing raw data and without being easily damaged by malicious clients.
+
+We built a federated learning system where vehicles can train an AI model together without sharing their private data. Then we tested what happens if some vehicles are malicious and send bad updates. After that, we added a detection method to find those malicious vehicles, and we added Differential Privacy to protect the data.
+
+1. What is the problem?
+
+In intelligent transportation systems, vehicles can communicate with each other. This is called:
+
+V2V: Vehicle-to-Vehicle communication
+
+Vehicles can use AI to help with:
+
+detecting danger
+predicting traffic
+avoiding accidents
+detecting cyberattacks
+improving safety
+
+But there are two big problems.
+
+Problem 1: Privacy
+
+Each vehicle has private data, like:
+
+location
+speed
+movement behavior
+sensor data
+
+We do not want vehicles to send all their raw data to one central server.
+
+Problem 2: Malicious vehicles
+
+Some vehicles may be attacked or controlled by hackers.
+
+These malicious vehicles can send wrong model updates to the server. This is called:
+
+Poisoning attack
+
+If the server uses these bad updates, the global AI model becomes worse.
+

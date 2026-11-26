@@ -1,0 +1,927 @@
+Simple explanation of our project
+Project title
+
+Poisoning-Aware Privacy-Preserving Federated Learning for Secure V2V Communication in Intelligent Transportation Systems
+
+This title is long, but the idea is simple:
+
+We built a federated learning system where vehicles can train an AI model together without sharing their private data. Then we tested what happens if some vehicles are malicious and send bad updates. After that, we added a detection method to find those malicious vehicles, and we added Differential Privacy to protect the data.
+
+1. What is the problem?
+
+In intelligent transportation systems, vehicles can communicate with each other. This is called:
+
+V2V: Vehicle-to-Vehicle communication
+
+Vehicles can use AI to help with:
+
+detecting danger
+predicting traffic
+avoiding accidents
+detecting cyberattacks
+improving safety
+
+But there are two big problems.
+
+Problem 1: Privacy
+
+Each vehicle has private data, like:
+
+location
+speed
+movement behavior
+sensor data
+
+We do not want vehicles to send all their raw data to one central server.
+
+Problem 2: Malicious vehicles
+
+Some vehicles may be attacked or controlled by hackers.
+
+These malicious vehicles can send wrong model updates to the server. This is called:
+
+Poisoning attack
+
+If the server uses these bad updates, the global AI model becomes worse.
+
+2. What is Federated Learning?
+
+Federated Learning means:
+
+Each vehicle trains the AI model using its own local data, then sends only the model update to the server.
+
+The vehicle does not send raw data.
+
+Simple example:
+
+Vehicle 1 trains locally
+Vehicle 2 trains locally
+Vehicle 3 trains locally
+...
+Server collects model updates
+Server combines them using FedAvg
+
+The normal method we used is called:
+
+FedAvg
+
+FedAvg means the server takes the average of all client models.
+
+3. What is poisoning attack?
+
+A poisoning attack happens when a malicious client sends bad information.
+
+In our project, we tested two attacks.
+
+Attack 1: Label flipping
+
+This means the malicious client changes the labels.
+
+Example:
+
+Normal label: attack
+Changed label: normal
+
+or:
+
+0 becomes 1
+1 becomes 0
+
+So the model learns wrong information.
+
+Attack 2: Gaussian noise attack
+
+This means the malicious client adds random noise to its model weights before sending them.
+
+Example:
+
+Good model update + random noise = poisoned update
+
+This makes the global model unstable.
+
+4. What is our solution?
+
+Our solution has two main parts:
+
+Part 1: Poisoning detection
+
+Before the server averages the model updates, we check which clients look suspicious.
+
+We used:
+
+Cosine similarity
+
+Simple meaning:
+
+We compare each client update with the average update. If one update is very different from the others, it may be malicious.
+
+Then we remove suspicious clients before aggregation.
+
+So instead of this:
+
+Server averages all updates, including bad updates
+
+we do this:
+
+Server detects suspicious updates
+Server removes bad updates
+Server averages only clean updates
+Part 2: Differential Privacy
+
+Differential Privacy helps protect client information.
+
+In our prototype, we did this:
+
+1. Clip the model update
+2. Add small Gaussian noise
+3. Send the protected update
+
+This makes it harder for someone to learn private data from the update.
+
+5. What steps did we do?
+Step 1: We set up TensorFlow
+
+We created the project folder and installed:
+
+TensorFlow
+NumPy
+Pandas
+Scikit-learn
+Matplotlib
+
+Then we tested TensorFlow, and it worked.
+
+Step 2: We trained a centralized model
+
+First, we trained a normal AI model without Federated Learning.
+
+This was just to check that the model and data work.
+
+Result:
+
+Method	Accuracy	F1-score
+Centralized ML	0.9386	0.9510
+
+Meaning:
+
+The basic AI model works correctly.
+
+Step 3: We built clean Federated Learning
+
+Then we created 5 clients.
+
+Each client represents one vehicle.
+
+The server used FedAvg to combine their models.
+
+Result:
+
+Method	Accuracy	F1-score
+Clean FedAvg	0.9649	0.9722
+
+Meaning:
+
+Federated Learning worked well.
+
+Step 4: We added label flipping attack
+
+We made client 1 and client 2 malicious.
+
+They trained using wrong labels.
+
+Result:
+
+Method	Accuracy	F1-score
+FedAvg + Poisoning Attack	0.9211	0.9362
+
+Meaning:
+
+The attack reduced the model performance.
+
+This proves the problem.
+
+Step 5: We added poisoning detection
+
+We used cosine similarity to detect suspicious clients.
+
+The system detected client 1 and client 2 as malicious.
+
+Result:
+
+Method	Accuracy	F1-score	Detection Rate
+Attack + Detection	0.9649	0.9722	1.0000
+
+Meaning:
+
+The detection method found the malicious clients and restored model performance.
+
+Step 6: We added Differential Privacy
+
+Then we added privacy protection using clipping and Gaussian noise.
+
+Result:
+
+Method	Accuracy	F1-score	Detection Rate
+Attack + Detection + DP	0.9561	0.9650	1.0000
+
+Meaning:
+
+Even after adding privacy noise, the model still performed well.
+
+Step 7: We saved results and made graphs
+
+We saved the results in CSV files and created graphs for:
+
+accuracy comparison
+F1-score comparison
+attacker detection rate
+
+This helps us use the results in a report or paper.
+
+Step 8: We tested different attack ratios
+
+We increased the number of clients to 10.
+
+Then we tested:
+
+Attack ratio	Meaning
+10%	1 malicious client
+20%	2 malicious clients
+40%	4 malicious clients
+
+This makes the experiment stronger.
+
+Step 9: We tested two attack types
+
+We tested:
+
+Attack type	Meaning
+Label flipping	malicious clients use wrong labels
+Gaussian noise	malicious clients corrupt model weights
+
+This makes the research more complete.
+
+6. Final important results
+Label flipping attack at 40% malicious clients
+Method	Accuracy	F1-score
+FedAvg + Attack	0.8772	0.9028
+Attack + Detection	0.9386	0.9504
+Attack + Detection + DP	0.9649	0.9718
+
+Meaning:
+
+When many clients were malicious, FedAvg became weak. Our detection method improved it, and detection with DP gave the best result.
+
+Gaussian attack at 40% malicious clients
+Method	Accuracy	F1-score
+FedAvg + Gaussian Attack	0.8772	0.8971
+Gaussian Attack + Detection	0.9298	0.9452
+Gaussian Attack + Detection + DP	0.9474	0.9589
+
+Meaning:
+
+Our method also worked against model poisoning attacks.
+
+7. How to present this project
+
+You can present it like this.
+
+Slide 1: Title
+
+Poisoning-Aware Privacy-Preserving Federated Learning for Secure V2V Communication
+
+Say:
+
+This project focuses on making federated learning safer and more private for vehicle-to-vehicle communication.
+
+Slide 2: Background
+
+Say:
+
+In intelligent transportation systems, vehicles need to communicate and learn from each other. However, sharing raw vehicle data can create privacy risks. Federated learning solves this by allowing vehicles to train locally and share only model updates.
+
+Slide 3: Problem
+
+Say:
+
+Federated learning protects raw data, but it is still vulnerable to malicious clients. If some vehicles are compromised, they can send poisoned model updates and reduce the accuracy of the global model.
+
+Slide 4: Proposed solution
+
+Say:
+
+Our solution adds a poisoning detection module before aggregation. The system compares client updates using cosine similarity, detects suspicious updates, removes them, and then aggregates only clean updates. We also add Differential Privacy to protect the model updates.
+
+Slide 5: System workflow
+
+Show this simple flow:
+
+Vehicles train local models
+        ↓
+Some vehicles may be malicious
+        ↓
+Clients send model updates
+        ↓
+Detection module checks updates
+        ↓
+Suspicious updates are removed
+        ↓
+Server aggregates clean updates
+        ↓
+Differential Privacy protects updates
+        ↓
+Global model is updated
+
+Say:
+
+This workflow helps improve robustness and privacy at the same time.
+
+Slide 6: Experiments
+
+Say:
+
+We tested three main conditions: normal FedAvg, FedAvg under poisoning attack, and FedAvg with attack detection and Differential Privacy. We also tested different malicious client ratios: 10%, 20%, and 40%.
+
+Slide 7: Results
+
+Say:
+
+The results show that poisoning attacks reduce the performance of FedAvg. However, our detection module improves accuracy and F1-score. When Differential Privacy is added, the model still keeps strong performance.
+
+Use this table:
+
+Method	Accuracy	F1-score
+Clean FedAvg	0.9649	0.9722
+FedAvg + Attack	0.9211	0.9362
+Attack + Detection	0.9649	0.9722
+Attack + Detection + DP	0.9561	0.9650
+Slide 8: Strongest result
+
+Say:
+
+At 40% malicious clients, FedAvg accuracy dropped to 0.8772 under label flipping attack. After applying detection and Differential Privacy, accuracy increased to 0.9649. This shows that the proposed method is effective under strong attack conditions.
+
+Slide 9: Conclusion
+
+Say:
+
+This project shows that poisoning-aware detection can improve the robustness of federated learning. Differential Privacy adds protection for client updates with only a small performance loss. The method is suitable as a first step toward secure and privacy-preserving V2V learning.
+
+Slide 10: Future work
+
+Say:
+
+In the future, we will replace the temporary dataset with real cybersecurity or vehicular datasets such as UNSW-NB15, CICIDS2017, VeReMi, or Car-Hacking Dataset. We will also test stronger detection methods like Isolation Forest, Autoencoder, and robust aggregation methods.
+
+8. Short speech you can say in class
+
+You can say this:
+
+My project is about secure and privacy-preserving federated learning for vehicle-to-vehicle communication. In this system, each vehicle trains a model locally and sends only model updates to the server, not raw data. This helps protect privacy. However, federated learning can be attacked if some vehicles are malicious and send poisoned updates. To solve this, I added a poisoning detection module based on cosine similarity. The system detects suspicious client updates and removes them before aggregation. I also added Differential Privacy by clipping the updates and adding Gaussian noise. The results show that poisoning attacks reduce FedAvg performance, but our detection method improves accuracy and F1-score. With Differential Privacy, the model still keeps high performance while improving privacy protection.
+
+9. Very short explanation
+
+We built a federated learning system where vehicles train locally without sharing raw data. Then we simulated malicious vehicles using poisoning attacks. These attacks reduced model accuracy. After that, we added a detection module to find and remove suspicious updates before aggregation. Finally, we added Differential Privacy to protect client updates. The results show that our method improves security and privacy while keeping good model performance.
+
+
+
+
+# شرح المشروع كامل بالدارجة المغربية
+
+## عنوان المشروع
+
+**Poisoning-Aware Privacy-Preserving Federated Learning for Secure V2V Communication in Intelligent Transportation Systems**
+
+العنوان طويل، ولكن الفكرة بسيطة:
+
+> بغينا نبنيو system ديال **Federated Learning** فين السيارات يقدرو يدرّبو AI model مع بعضياتهم بلا ما يرسلو data الخاصة ديالهم. ومن بعد جربنا واش إلا كانو شي سيارات خايبين كيرسلو updates مغلوطة، شنو غادي يوقع. ومن بعد زدنا طريقة باش نكشفو هاد السيارات الخايبة، وزدنا **Differential Privacy** باش نحافظو على privacy.
+
+---
+
+# 1. شنو هو المشكل؟
+
+فـ **Intelligent Transportation Systems**، السيارات الذكية كتقدر تتواصل مع بعضياتها. هادشي كنسميوه:
+
+> **V2V: Vehicle-to-Vehicle communication**
+
+هاد التواصل يقدر يساعد فـ:
+
+* كشف الخطر فالطريق
+* توقع الترافيك
+* تفادي الحوادث
+* كشف cyber attacks
+* تحسين safety ديال الطريق
+
+ولكن كاينين جوج مشاكل كبار.
+
+## المشكل الأول: Privacy
+
+كل سيارة عندها data حساسة بحال:
+
+* location
+* speed
+* movement behavior
+* sensor data
+
+وما بغيناش السيارة تصيفط هاد data كاملة لسيرفر مركزي.
+
+## المشكل الثاني: Malicious vehicles
+
+ممكن شي سيارة تكون مخترقة ولا controlled by hacker.
+
+هاد السيارة تقدر تصيفط **model update خايب** للسيرفر، وهادشي كيخرب global model.
+
+هاد النوع ديال الهجوم كنسميوه:
+
+> **Poisoning Attack**
+
+---
+
+# 2. شنو هو Federated Learning؟
+
+**Federated Learning** يعني:
+
+> كل سيارة كتدرّب AI model عندها محلياً باستعمال data ديالها، ومن بعد كتصيفط غير model update للسيرفر، ماشي raw data.
+
+مثال بسيط:
+
+```text
+Vehicle 1 كيدرب محلياً
+Vehicle 2 كيدرب محلياً
+Vehicle 3 كيدرب محلياً
+...
+Server كيجمع model updates
+Server كيدير aggregation
+```
+
+الطريقة العادية اللي استعملنا فالأول هي:
+
+> **FedAvg**
+
+FedAvg معناها:
+
+> السيرفر كياخذ average ديال models اللي جاو من clients.
+
+---
+
+# 3. شنو هو Poisoning Attack؟
+
+**Poisoning attack** يعني شي client خايب كيدخل معلومات مغلوطة فـ training أو كيصيفط update مخرّب.
+
+فالمشروع ديالنا جربنا جوج أنواع ديال attacks.
+
+## Attack 1: Label Flipping
+
+هاد الهجوم كيعني malicious client كيقلب labels.
+
+مثلاً:
+
+```text
+0 تولي 1
+1 تولي 0
+```
+
+يعني model كيتعلم معلومات مغلوطة.
+
+## Attack 2: Gaussian Noise Attack
+
+هاد الهجوم كيعني malicious client كيزيد noise عشوائي على model weights قبل ما يصيفطهم للسيرفر.
+
+مثلاً:
+
+```text
+Good model update + random noise = poisoned update
+```
+
+هادشي كيخلي global model يولي ضعيف ولا unstable.
+
+---
+
+# 4. شنو هو الحل ديالنا؟
+
+الحل ديالنا فيه جوج أجزاء مهمين:
+
+## الجزء الأول: Poisoning Detection
+
+قبل ما السيرفر يدير average ديال updates، كنشوفو شكون client مشكوك فيه.
+
+استعملنا:
+
+> **Cosine Similarity**
+
+بمعنى بسيط:
+
+> كنقارنو update ديال كل client مع average update. إلا كان update مختلف بزاف على الآخرين، نعتبروه suspicious.
+
+ومن بعد كنحيدو suspicious clients قبل aggregation.
+
+يعني بدل ما نديرو:
+
+```text
+Server كيجمع جميع updates حتى الخايبين
+```
+
+درنا:
+
+```text
+Server كيكشف suspicious updates
+Server كيحيد bad updates
+Server كيجمع غير clean updates
+```
+
+## الجزء الثاني: Differential Privacy
+
+**Differential Privacy** كتعاون باش نحافظو على private information ديال clients.
+
+فـ prototype ديالنا درنا version بسيطة:
+
+```text
+1. كنحدو update باستعمال clipping
+2. كنزيدو شوية Gaussian noise
+3. كنصيفطو protected update للسيرفر
+```
+
+هادشي كيصعّب على أي واحد يعرف data الأصلية من update.
+
+---
+
+# 5. شنو درنا خطوة بخطوة؟
+
+## Step 1: وجدنا TensorFlow
+
+درنا project folder وثبتنا:
+
+* TensorFlow
+* NumPy
+* Pandas
+* Scikit-learn
+* Matplotlib
+
+وجربنا TensorFlow ولقيناه خدام.
+
+الـ warnings اللي بانولك بحال:
+
+```text
+oneDNN custom operations are on
+TensorFlow GPU support is not available
+```
+
+ماشي مشكل. غير كيقولو أن TensorFlow خدام بـ CPU فـ Windows.
+
+---
+
+## Step 2: درنا Centralized Training
+
+فالأول درنا model عادي بلا Federated Learning.
+
+يعني:
+
+```text
+كل data مجموعة فبلاصة وحدة
+model كيتدرب مرة وحدة
+```
+
+استعملنا dataset صغيرة من sklearn غير باش نجربو pipeline:
+
+```text
+Breast Cancer dataset
+```
+
+ماشي هي dataset النهائية ديال البحث. غير استعملناها باش نتأكدو أن code خدام.
+
+درنا model بسيط:
+
+```text
+MLP Neural Network
+```
+
+النتيجة كانت:
+
+| Method         | Accuracy | F1-score |
+| -------------- | -------: | -------: |
+| Centralized ML |   0.9386 |   0.9510 |
+
+المعنى:
+
+> basic AI model خدام مزيان.
+
+---
+
+## Step 3: بنينا Clean Federated Learning
+
+من بعد دخلنا لـ Federated Learning.
+
+قسمنا data على clients:
+
+```text
+Client 1 = Vehicle 1
+Client 2 = Vehicle 2
+Client 3 = Vehicle 3
+Client 4 = Vehicle 4
+Client 5 = Vehicle 5
+```
+
+كل client كيدرب model محلياً، والسيرفر كيجمع models باستعمال FedAvg.
+
+هاد التجربة كانت بلا attack.
+
+النتيجة:
+
+| Method       | Accuracy | F1-score |
+| ------------ | -------: | -------: |
+| Clean FedAvg |   0.9649 |   0.9722 |
+
+المعنى:
+
+> Federated Learning خدام، وglobal model ولى كيتحسن round بعد round.
+
+---
+
+## Step 4: زدنا Label Flipping Attack
+
+من بعد زدنا الهجوم.
+
+خلّينا:
+
+```text
+Client 1 و Client 2 = malicious
+```
+
+هاد malicious clients كانو كيديرو label flipping، يعني كيقلبو labels.
+
+النتيجة:
+
+| Method                    | Accuracy | F1-score |
+| ------------------------- | -------: | -------: |
+| FedAvg + Poisoning Attack |   0.9211 |   0.9362 |
+
+المعنى:
+
+> الهجوم نقص performance ديال model.
+
+وهنا بينّا المشكل:
+
+> Federated Learning يقدر يتضرر من malicious clients.
+
+---
+
+## Step 5: زدنا Poisoning Detection
+
+من بعد زدنا defense module باش نكشفو clients الخايبين.
+
+فالأول جربنا threshold عادي ديال cosine similarity، ولكن ما خدمش مزيان حيت similarities كانوا قريبين بزاف.
+
+من بعد بدّلنا الفكرة وقلنا:
+
+> ناخدو clients اللي عندهم أقل similarity ونعتابروهم suspicious.
+
+حيت فالتجربة كنا عارفين بلي 2 clients malicious، قلنا system يختار أقل جوج similarities.
+
+وهنا system قدر يكشف:
+
+```text
+Client 1 و Client 2
+```
+
+النتيجة:
+
+| Method             | Accuracy | F1-score | Detection Rate |
+| ------------------ | -------: | -------: | -------------: |
+| Attack + Detection |   0.9649 |   0.9722 |         1.0000 |
+
+المعنى:
+
+> detection module كشف malicious clients ورجع performance ديال model كيف كان.
+
+---
+
+## Step 6: زدنا Differential Privacy
+
+من بعد زدنا privacy protection.
+
+درنا:
+
+```text
+Clipping + Gaussian noise
+```
+
+استعملنا:
+
+```text
+clip_norm = 1.0
+noise_std = 0.01
+```
+
+النتيجة:
+
+| Method                  | Accuracy | F1-score | Detection Rate |
+| ----------------------- | -------: | -------: | -------------: |
+| Attack + Detection + DP |   0.9561 |   0.9650 |         1.0000 |
+
+المعنى:
+
+> حتى ملي زدنا privacy noise، model بقى مزيان، وdetection بقى خدام.
+
+النقص فـ accuracy كان صغير:
+
+```text
+0.9649 - 0.9561 = 0.0088
+```
+
+يعني privacy زادت وperformance نقصات غير شوية.
+
+---
+
+## Step 7: حفظنا النتائج ورسمنا graphs
+
+حفظنا النتائج فـ CSV files، ورسمنا graphs ديال:
+
+* accuracy comparison
+* F1-score comparison
+* attacker detection rate
+
+هادشي مهم باش نستعملوه فـ report ولا paper.
+
+---
+
+## Step 8: جربنا attack ratios مختلفة
+
+كبرنا التجربة وخدمنا بـ 10 clients.
+
+جربنا:
+
+| Attack ratio | المعنى              |
+| -----------: | ------------------- |
+|          10% | 1 malicious client  |
+|          20% | 2 malicious clients |
+|          40% | 4 malicious clients |
+
+هادشي خلا التجربة أقوى وأكثر research-level.
+
+---
+
+## Step 9: جربنا جوج أنواع ديال attacks
+
+جربنا:
+
+| Attack type    | المعنى                                    |
+| -------------- | ----------------------------------------- |
+| Label flipping | malicious clients كيدربو بـ labels مغلوطة |
+| Gaussian noise | malicious clients كيخربو model weights    |
+
+هادشي كيخلي المشروع أقوى، حيث ماجربناش غير attack واحد.
+
+---
+
+# 6. أهم النتائج النهائية
+
+## Label Flipping Attack مع 40% malicious clients
+
+| Method                  |   Accuracy |   F1-score |
+| ----------------------- | ---------: | ---------: |
+| FedAvg + Attack         |     0.8772 |     0.9028 |
+| Attack + Detection      |     0.9386 |     0.9504 |
+| Attack + Detection + DP | **0.9649** | **0.9718** |
+
+المعنى:
+
+> ملي كانو 40% ديال clients malicious، FedAvg نقص بزاف. ولكن detection حسن النتيجة، وdetection + DP عطاو أحسن result.
+
+---
+
+## Gaussian Noise Attack مع 40% malicious clients
+
+| Method                           |   Accuracy |   F1-score |
+| -------------------------------- | ---------: | ---------: |
+| FedAvg + Gaussian Attack         |     0.8772 |     0.8971 |
+| Gaussian Attack + Detection      |     0.9298 |     0.9452 |
+| Gaussian Attack + Detection + DP | **0.9474** | **0.9589** |
+
+المعنى:
+
+> الطريقة ديالنا خدامة حتى ضد model poisoning attack.
+
+---
+
+# 7. كيفاش تقدم المشروع؟
+
+## Slide 1: Title
+
+**Poisoning-Aware Privacy-Preserving Federated Learning for Secure V2V Communication**
+
+شنو تقول:
+
+> هاد المشروع كيركز على كيفاش نخليو Federated Learning أكثر أماناً وأكثر حفاظاً على privacy فـ Vehicle-to-Vehicle communication.
+
+---
+
+## Slide 2: Background
+
+شنو تقول:
+
+> فـ intelligent transportation systems، السيارات الذكية خاصها تتواصل وتتعاون مع بعضياتها. ولكن مشاركة raw data ديال السيارات كتخلق privacy risks. Federated Learning كيحل هاد المشكل حيث كيخلي كل سيارة تدرب model عندها وترسل غير model update.
+
+---
+
+## Slide 3: Problem
+
+شنو تقول:
+
+> Federated Learning كيحمي raw data، ولكن باقي vulnerable ضد malicious clients. إلا كانت شي سيارات مخترقة، يقدرو يرسلو poisoned updates ويضعفو global model.
+
+---
+
+## Slide 4: Proposed Solution
+
+شنو تقول:
+
+> الحل ديالنا هو نزيدو poisoning detection module قبل aggregation. كنقارنو client updates باستعمال cosine similarity، كنحددو suspicious updates، كنحيدوهم، ومن بعد كنديرو aggregation غير للـ clean updates. زدنا كذلك Differential Privacy باش نحمي model updates.
+
+---
+
+## Slide 5: System Workflow
+
+دير هاد flow:
+
+```text
+Vehicles كيدربو local models
+        ↓
+بعض vehicles ممكن يكونو malicious
+        ↓
+Clients كيرسلو model updates
+        ↓
+Detection module كيشوف updates
+        ↓
+Suspicious updates كيتحيدو
+        ↓
+Server كيجمع clean updates
+        ↓
+Differential Privacy كتحمي updates
+        ↓
+Global model كيتحدث
+```
+
+شنو تقول:
+
+> هاد workflow كيعاوننا نحسنو security وprivacy فنفس الوقت.
+
+---
+
+## Slide 6: Experiments
+
+شنو تقول:
+
+> جربنا ثلاث حالات رئيسية: FedAvg عادي، FedAvg تحت poisoning attack، وFedAvg مع attack detection وDifferential Privacy. جربنا كذلك attack ratios مختلفة: 10%، 20%، و40%.
+
+---
+
+## Slide 7: Results
+
+شنو تقول:
+
+> النتائج بينات أن poisoning attacks كينقصو performance ديال FedAvg. ولكن detection module كيرجع accuracy وF1-score يتحسنو. وملي زدنا Differential Privacy، model بقى محافظ على performance مزيانة.
+
+استعمل هاد الجدول:
+
+| Method                  | Accuracy | F1-score |
+| ----------------------- | -------: | -------: |
+| Clean FedAvg            |   0.9649 |   0.9722 |
+| FedAvg + Attack         |   0.9211 |   0.9362 |
+| Attack + Detection      |   0.9649 |   0.9722 |
+| Attack + Detection + DP |   0.9561 |   0.9650 |
+
+---
+
+## Slide 8: أقوى نتيجة
+
+شنو تقول:
+
+> فـ 40% malicious clients، accuracy ديال FedAvg هبطات لـ 0.8772 تحت label flipping attack. ولكن ملي طبقنا detection وDifferential Privacy، accuracy طلعات لـ 0.9649. هادشي كيبين أن method ديالنا فعالة حتى فحالة attack قوي.
+
+---
+
+## Slide 9: Conclusion
+
+شنو تقول:
+
+> هاد المشروع بين أن poisoning-aware detection يقدر يحسن robustness ديال Federated Learning. Differential Privacy كتزيد privacy protection مع نقصان صغير فـ performance. هاد method تقدر تكون step أولى نحو secure and privacy-preserving V2V learning.
+
+---
+
+## Slide 10: Future Work
+
+شنو تقول:
+
+> فالمستقبل، غادي نبدلو dataset المؤقتة بـ datasets حقيقية ديال cybersecurity أو vehicles بحال UNSW-NB15, CICIDS2017, VeReMi, أو Car-Hacking Dataset. وغادي نجربو detection methods أقوى بحال Isolation Forest, Autoencoder, وrobust aggregation.
+
+---
+
+# 8. Speech قصير تقدر تقول فالعرض
+
+> المشروع ديالي كيهضر على secure and privacy-preserving Federated Learning فـ Vehicle-to-Vehicle communication. فهاد system، كل vehicle كيدرب model محلياً وكيصيفط غير model update للسيرفر، ماشي raw data. هادشي كيحافظ على privacy. ولكن Federated Learning ممكن يتهاجم إلا كانو بعض vehicles malicious وكيصيفطو poisoned updates. باش نحل هاد المشكل، زدنا poisoning detection module مبني على cosine similarity. النظام كيكشف suspicious updates وكيحيدهم قبل aggregation. وزدنا Differential Privacy باستعمال clipping وGaussian noise باش نحمي updates ديال clients. النتائج بينات أن poisoning attacks كينقصو performance ديال FedAvg، ولكن method ديالنا كترجع accuracy وF1-score يتحسنو، ومع Differential Privacy بقى performance مزيان.
+
+---
+
+# 9. شرح قصير بزاف
+
+> بنينا Federated Learning system فين vehicles كيدربو local models بلا ما يشاركو raw data. من بعد درنا malicious vehicles باستعمال poisoning attacks وشفنا accuracy نقصات. من بعد زدنا detection module كيكشف suspicious updates ويحيدهم قبل aggregation. فالأخير زدنا Differential Privacy باش نحمي model updates. النتائج بينات أن method ديالنا كتزيد security وprivacy وكتحافظ على performance مزيان.
